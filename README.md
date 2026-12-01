@@ -4,30 +4,57 @@
 
 HealthTrack AI is a machine learning-based web application that analyses user-selected symptoms and provides the top three possible condition suggestions with model scores.
 
-This project demonstrates how machine learning can be integrated into a Streamlit application with user authentication, prediction history and data management.
+The project demonstrates the integration of machine learning, Streamlit, user authentication and SQLite-based prediction history in a web application.
+
+**Live Demo:** https://healthtrack-ai-ashok.streamlit.app/
+
+**GitHub Repository:** https://github.com/Ashok892002/HealthTrack-AI
 
 ## Features
 
 - User registration and login
-- Secure password hashing
+- Password hashing using PBKDF2-HMAC SHA-256
 - Interactive symptom checker
+- Input validation for empty symptom selection
 - Machine learning-based condition suggestions
 - Top 3 predictions with model scores
 - Prediction history stored using SQLite
-- Prediction history export as CSV
+- Export prediction history as CSV
 - Clear prediction history
 - User profile and logout functionality
+- Error handling for prediction failures
 
 ## Machine Learning
 
-- Algorithm: Random Forest Classifier
-- Library: Scikit-learn
-- Dataset: Synthetic symptom dataset
-- Input: 12 binary symptom features
-- Output: Top 3 condition suggestions
-- Model storage: Joblib / Pickle model bundle
+### Dataset
 
-### Conditions covered
+The application uses a small synthetic symptom dataset created for demonstration and development purposes.
+
+- Total records: 30
+- Input features: 12 binary symptom features
+- Target: Condition category
+- Number of classes: 6
+
+### Symptoms Used
+
+1. Fever
+2. Cough
+3. Sore throat
+4. Runny nose
+5. Sneezing
+6. Headache
+7. Fatigue
+8. Body aches
+9. Nausea
+10. Diarrhea
+11. Itchy eyes
+12. Light sensitivity
+
+Each symptom is represented as a binary value:
+- `1` – Symptom selected
+- `0` – Symptom not selected
+
+### Conditions Covered
 
 1. Common Cold-like
 2. Flu-like
@@ -36,7 +63,42 @@ This project demonstrates how machine learning can be integrated into a Streamli
 5. Gastrointestinal-like
 6. Fatigue-like
 
-**Note:** The model scores are experimental scores generated from a small synthetic dataset. They are not clinically validated probabilities.
+### Model Training Process
+
+- Algorithm: Random Forest Classifier
+- Library: Scikit-learn
+- Number of estimators: 200
+- Random state: 42
+- Class weighting: Balanced
+- Evaluation: Stratified 5-fold cross-validation
+
+The training pipeline validates the dataset, separates symptom features from the target column, evaluates the model using cross-validation, and trains the final model using the complete dataset.
+
+Evaluation includes:
+- Accuracy score
+- Classification report
+- Confusion matrix
+
+The trained model, feature names and class information are saved together using Joblib.
+
+**Important:** The dataset is very small and synthetic. Evaluation results and model scores are for software-development demonstration only. They do not represent clinically validated accuracy or medical probabilities.
+
+## Example Input and Output
+
+**Selected symptoms:**
+- Headache
+- Body aches
+- Light sensitivity
+
+**Example model output:**
+
+| Possible condition | Model score |
+|---|---:|
+| Migraine-like | 68.00% |
+| Flu-like | 24.50% |
+| Fatigue-like | 4.00% |
+
+These are example scores observed during testing. Results may vary depending on the selected symptoms.
 
 ## Technology Stack
 
@@ -49,7 +111,9 @@ This project demonstrates how machine learning can be integrated into a Streamli
 | Model Storage | Joblib |
 | Database | SQLite |
 | Password Security | PBKDF2-HMAC SHA-256 |
+| Testing | Pytest |
 | Version Control | Git and GitHub |
+| Deployment | Streamlit Community Cloud |
 
 ## Project Structure
 
@@ -125,17 +189,58 @@ The application will open in your browser at:
 
 `http://localhost:8501`
 
+## Model Training
+
+To retrain the model using the synthetic dataset:
+
+```bash
+python src/train_model.py
+```
+
+This command performs dataset validation, 5-fold cross-validation, final model training and model saving.
+
 ## Running the Tests
 
 ```bash
 python -m pytest tests/ -v
 ```
 
+The project includes automated tests for password hashing, user registration, duplicate registration, authentication and prediction history management.
+
+## Key Technical Decisions
+
+- **Random Forest:** Selected as a straightforward classification algorithm for the demonstration dataset.
+- **Binary symptom encoding:** Represents each symptom consistently as selected or not selected.
+- **Stratified cross-validation:** Helps evaluate model performance while maintaining class proportions across folds.
+- **SQLite:** Provides lightweight local storage for user accounts and prediction history.
+- **Joblib:** Saves the trained model and associated feature information for reuse.
+- **Streamlit:** Enables a multi-page interactive web application using Python.
+
+## Testing and Verification
+
+The following checks were performed during development:
+
+- Model training and prediction execution
+- Dataset validation
+- Top-three prediction output
+- User registration and login
+- Prediction history saving and retrieval
+- CSV export functionality
+- Automated tests using Pytest
+- Dependency verification using `pip check`
+- Live application testing after deployment
+
 ## AI Usage Disclosure
 
-AI assistance was used during development for guidance with application structure, code implementation, debugging, documentation and troubleshooting.
+ChatGPT was used as an AI assistance tool during development for:
 
-The generated code and suggestions were reviewed, tested and adapted as part of the project development process.
+- Application architecture and implementation guidance
+- Python and machine learning code assistance
+- Debugging and troubleshooting
+- Documentation and README preparation
+- Testing guidance and code explanations
+
+The suggestions were reviewed and adapted during development. Application functionality, model predictions, database operations, automated tests and deployment were checked by running the project and testing the live application.
 
 ## Important Medical Disclaimer
 
