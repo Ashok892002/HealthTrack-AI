@@ -1,0 +1,31 @@
+fever,cough,sore_throat,runny_nose,sneezing,headache,fatigue,body_aches,nausea,diarrhea,itchy_eyes,light_sensitivity,condition
+0,1,1,1,0,0,0,0,0,0,0,0,Common Cold-like
+0,1,1,1,1,0,0,0,0,0,0,0,Common Cold-like
+0,1,1,0,1,0,1,0,0,0,0,0,Common Cold-like
+0,1,0,1,1,1,0,0,0,0,0,0,Common Cold-like
+0,0,1,1,0,0,1,0,0,0,0,0,Common Cold-like
+1,1,1,0,0,1,1,1,0,0,0,0,Flu-like
+1,1,0,0,0,1,1,1,1,0,0,0,Flu-like
+1,1,1,1,0,1,1,1,0,0,0,0,Flu-like
+1,0,1,0,0,1,1,1,0,0,0,0,Flu-like
+1,1,0,0,0,0,1,1,1,0,0,0,Flu-like
+0,0,0,1,1,0,0,0,0,0,1,0,Allergy-like
+0,0,0,1,1,0,0,0,0,0,1,0,Allergy-like
+0,0,0,0,1,0,0,0,0,0,1,0,Allergy-like
+0,0,0,1,1,0,1,0,0,0,1,0,Allergy-like
+0,0,0,1,0,0,0,0,0,0,1,0,Allergy-like
+0,0,0,0,0,1,0,0,1,0,0,1,Migraine-like
+0,0,0,0,0,1,1,0,1,0,0,1,Migraine-like
+0,0,0,0,0,1,0,0,0,0,0,1,Migraine-like
+0,0,0,0,0,1,1,0,0,0,0,1,Migraine-like
+0,0,0,0,0,1,0,0,1,0,0,0,Migraine-like
+0,0,0,0,0,0,0,0,1,1,0,0,Gastrointestinal-like
+0,0,0,0,0,0,1,0,1,1,0,0,Gastrointestinal-like
+0,0,0,0,0,0,0,0,1,0,0,0,Gastrointestinal-like
+0,0,0,0,0,0,1,0,0,1,0,0,Gastrointestinal-like
+0,0,0,0,0,0,0,0,1,1,0,0,Gastrointestinal-like
+0,0,0,0,0,0,1,0,0,0,0,0,Fatigue-like
+0,0,0,0,0,0,1,0,0,0,0,0,Fatigue-like
+0,0,0,0,0,0,1,0,0,0,0,0,Fatigue-like
+0,0,0,0,0,1,1,0,0,0,0,0,Fatigue-like
+0,0,0,0,0,0,1,0,0,0,0,0,Fatigue-like
